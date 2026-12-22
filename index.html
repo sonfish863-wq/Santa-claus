@@ -1,30 +1,39 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter to Santa</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>A Letter to Santa</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"><style>
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --red: #a83e3b;
+    --red-light: #c65c53;
+    --green: #536e52;
+    --gold: #c5a46a;
+    --paper: #fffdf7;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     background:
-        radial-gradient(ellipse at 50% 20%, #fffaf0, transparent 65%),
-        #e9e5d8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #51443a;
+        radial-gradient(circle at 15% 15%, #ffffff 0, transparent 40%),
+        radial-gradient(circle at 85% 85%, #f4e9d8 0, transparent 45%),
+        #f9f6ef;
+    color: #55453b;
     font-family: 'Cormorant Garamond', serif;
 }
 
 .container {
-    width: 100%;
     min-height: 100vh;
-    padding: 35px 18px;
+    min-height: 100dvh;
+    width: 100%;
+    padding: max(25px, env(safe-area-inset-top)) 18px
+             max(25px, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -33,56 +42,54 @@ body {
 }
 
 .top-label {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 5px;
-    color: #637b60;
+    color: var(--green);
     margin-bottom: 12px;
 }
 
 h1 {
-    font-size: clamp(34px, 7vw, 47px);
+    color: var(--red);
+    font-size: clamp(34px, 9vw, 48px);
     font-weight: 500;
-    color: #783e38;
     margin: 0;
 }
 
 .subtitle {
-    color: #8e8170;
-    font-size: 16px;
-    margin: 12px 0 35px;
+    color: #9a8975;
+    font-size: 15px;
     letter-spacing: 1px;
+    margin: 10px 0 35px;
 }
 
 /* Envelope */
 
 .mail-scene {
     position: relative;
-    width: min(350px, 90vw);
-    height: min(65vh, 540px);
-    min-height: 350px;
+    width: min(340px, 88vw);
+    height: 245px;
     perspective: 1000px;
+    flex-shrink: 0;
 }
 
 .envelope {
     position: absolute;
+    bottom: 12px;
+    left: 0;
     width: 100%;
-    height: 215px;
-    bottom: 45px;
-    border: none;
-    padding: 0;
-    background: transparent;
+    height: 200px;
     cursor: pointer;
+    transition: opacity .8s, transform .8s;
     z-index: 5;
-    transition: opacity .7s, transform .8s;
 }
 
 .envelope-body {
     position: absolute;
     inset: 0;
-    background: #a7433e;
+    background: var(--red);
     border-radius: 5px;
+    box-shadow: 0 14px 30px #9b51402b;
     overflow: hidden;
-    box-shadow: 0 15px 35px #493b302b;
 }
 
 .envelope-body::before {
@@ -90,21 +97,22 @@ h1 {
     position: absolute;
     bottom: 0;
     left: 0;
-    border-style: solid;
-    border-width: 110px 175px 0 175px;
-    border-color: #bb5149 transparent transparent transparent;
+    width: 0;
+    height: 0;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-bottom: 130px solid #b34b45;
+    z-index: 2;
 }
 
 .envelope-body::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 0 175px 125px 175px;
-    border-color: transparent transparent #913b38 transparent;
+    inset: 7px;
+    border: 1px solid #d8ad77;
+    border-radius: 3px;
+    z-index: 3;
+    pointer-events: none;
 }
 
 .flap {
@@ -113,11 +121,11 @@ h1 {
     left: 0;
     width: 0;
     height: 0;
-    border-left: 175px solid transparent;
-    border-right: 175px solid transparent;
-    border-top: 125px solid #c15a50;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 115px solid #ca6258;
     transform-origin: top;
-    transition: transform .8s ease;
+    transition: transform .9s ease;
     z-index: 6;
 }
 
@@ -125,33 +133,34 @@ h1 {
 
 .seal {
     position: absolute;
-    width: 67px;
-    height: 67px;
-    top: 105px;
     left: 50%;
+    top: 91px;
     transform: translateX(-50%);
+    width: 65px;
+    height: 65px;
     border-radius: 50%;
     background:
-        radial-gradient(circle at 35% 30%, #d77b65, #96332f 70%);
-    border: 3px solid #d9a17a;
+        radial-gradient(circle at 35% 30%, #d97868, #a63230 75%);
+    border: 3px solid #dfbd80;
     box-shadow:
-        0 3px 8px #49231c55,
-        inset 0 0 0 3px #a9473c;
+        0 4px 9px #50241e33,
+        inset 0 0 0 2px #b64c42;
+    color: #f5dfb2;
+    font-size: 27px;
+    display: grid;
+    place-items: center;
     z-index: 8;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #e9c89a;
-    font-size: 29px;
     transition: opacity .4s;
 }
 
 .open-text {
     position: absolute;
-    bottom: 22px;
+    bottom: 21px;
+    left: 0;
     width: 100%;
-    color: #f5e8d1;
-    font-size: 13px;
+    text-align: center;
+    font-size: 12px;
+    color: #fff1dc;
     letter-spacing: 3px;
     z-index: 9;
 }
@@ -160,53 +169,61 @@ h1 {
 
 .letter {
     position: absolute;
-    width: 100%;
-    height: 100%;
     left: 50%;
     bottom: 0;
-    transform: translateX(-50%) translateY(35px);
-    opacity: 0;
-    background:
-        linear-gradient(#fffdf6, #faf4e8);
-    border: 1px solid #e6d9c2;
-    border-radius: 3px;
-    padding: 27px 25px;
-    text-align: left;
-    box-shadow: 0 12px 35px #51402b20;
-    z-index: 1;
+    transform: translateX(-50%) translateY(25px);
+    width: 100%;
+    max-height: min(65dvh, 580px);
     overflow-y: auto;
+    background: var(--paper);
+    border: 1px solid #e7d9bd;
+    border-radius: 4px;
+    padding: 25px 23px;
+    text-align: left;
+    box-shadow: 0 12px 35px #69543a18;
+    opacity: 0;
+    z-index: 1;
     transition: opacity .8s, transform .8s;
     scrollbar-width: thin;
-    scrollbar-color: #b7b99b transparent;
+    scrollbar-color: #d4bd91 transparent;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #eee2ca;
+    pointer-events: none;
 }
 
 .letter-header {
+    position: relative;
     text-align: center;
-    color: #6c8060;
-    font-size: 12px;
-    letter-spacing: 4px;
-    padding-bottom: 17px;
-    border-bottom: 1px solid #e8dfce;
-    margin-bottom: 22px;
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9dfce;
+    margin-bottom: 19px;
 }
 
 .letter h2 {
     font-family: 'Caveat', cursive;
-    font-size: 32px;
+    font-size: 31px;
     font-weight: 500;
-    color: #87463d;
+    color: var(--red);
     margin: 0 0 17px;
 }
 
 .message {
     font-family: 'Caveat', cursive;
-    font-size: 22px;
-    line-height: 1.5;
-    color: #55483d;
-    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.45;
+    color: #594a3e;
+    margin: 0 0 13px;
     opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .5s, transform .5s;
+    transform: translateY(9px);
+    transition: opacity .65s ease, transform .65s ease;
     display: none;
 }
 
@@ -217,37 +234,27 @@ h1 {
 }
 
 .message.final {
-    color: #91453d;
-    font-size: 29px;
-    text-align: right;
+    text-align: center;
+    font-size: 30px;
+    color: var(--red);
     margin-top: 22px;
 }
 
-.next-button {
-    display: block;
-    margin: 25px auto 5px;
-    padding: 11px 25px;
-    border: 1px solid #a9ad8c;
-    border-radius: 30px;
-    background: #657b5d;
-    color: #fffaf0;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: background .2s, transform .2s;
+.signature {
+    text-align: right;
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    color: var(--green);
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity .7s;
 }
 
-.next-button:hover {
-    background: #4e664b;
-    transform: translateY(-2px);
+.signature.visible {
+    opacity: 1;
 }
 
-.next-button:disabled {
-    display: none;
-}
-
-/* Open animation */
+/* Open */
 
 .mail-scene.open .flap {
     transform: rotateX(180deg);
@@ -270,30 +277,76 @@ h1 {
     transition-delay: .4s;
 }
 
-@media(max-width: 400px) {
+/* Final letter */
+
+.mail-scene.finished {
+    height: auto;
+    min-height: 0;
+    width: min(390px, 94vw);
+    transition: width .6s;
+}
+
+.mail-scene.finished .letter {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    padding: 30px 25px;
+    transition: padding .5s;
+}
+
+.mail-scene.finished .message {
+    opacity: 1;
+    transform: none;
+}
+
+.mail-scene.finished .signature {
+    opacity: 1;
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
     .letter {
-        padding: 23px 19px;
+        padding: 22px 19px;
     }
 
     .message {
-        font-size: 20px;
+        font-size: 19px;
+    }
+
+    .letter h2 {
+        font-size: 28px;
     }
 }
-</style></head><body><main class="container"><div class="top-label">DECEMBER 25</div>
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style></head><body><main class="container"><div class="top-label">DECEMBER 25 · 2026</div>
+
 <h1>A Letter to Santa</h1>
+
 <p class="subtitle">A little wish from the heart.</p>
 
 <div class="mail-scene" id="mail">
 
-    <button class="envelope"
-            onclick="openLetter()"
-            aria-label="Open letter">
-
+    <div class="envelope" id="envelope" onclick="openLetter()">
         <div class="envelope-body"></div>
         <div class="flap"></div>
         <div class="seal">✦</div>
         <div class="open-text">OPEN MY LETTER</div>
-    </button>
+    </div>
 
     <section class="letter" id="letter">
 
@@ -332,56 +385,70 @@ h1 {
         </p>
 
         <p class="message final">
-            Merry Christmas! 🎄
+            Merry Christmas!
         </p>
 
-        <button class="next-button" id="nextButton" onclick="nextSentence()">
-            Read the letter →
-        </button>
+        <div class="signature" id="signature">
+            With love ♡
+        </div>
 
     </section>
+
 </div>
 
 </main><script>
-let currentSentence = 0;
-
-const messages = document.querySelectorAll('.message');
-const nextButton = document.getElementById('nextButton');
+const mail = document.getElementById('mail');
 const letter = document.getElementById('letter');
+const messages = document.querySelectorAll('.message');
+const signature = document.getElementById('signature');
+
+let started = false;
 
 function openLetter() {
-    document.getElementById('mail').classList.add('open');
+    if (started) return;
+    started = true;
+
+    mail.classList.add('open');
+
+    // 봉투가 열린 후 문장을 자동으로 보여준다.
+    setTimeout(() => {
+        showNext(0);
+    }, 1300);
 }
 
-function nextSentence() {
+function showNext(index) {
+    if (index < messages.length) {
+        messages[index].classList.add('visible');
 
-    if (currentSentence < messages.length) {
-
-        messages[currentSentence].classList.add('visible');
-        currentSentence++;
-
-        if (currentSentence === 1) {
-            nextButton.textContent = 'Continue reading →';
-        }
-
-        if (currentSentence === messages.length) {
-            nextButton.textContent = 'The End';
-            nextButton.disabled = true;
-
-            // 마지막에는 전체 편지를 보여준다.
-            messages.forEach(message => {
-                message.classList.add('visible');
-            });
-        }
-
-        // 새 문장이 보이도록 스크롤
+        // 다음 문장을 자동으로 표시
         setTimeout(() => {
-            letter.scrollTo({
-                top: letter.scrollHeight,
-                behavior: 'smooth'
-            });
-        }, 100);
+            showNext(index + 1);
+        }, 1900);
+
+    } else {
+        // 마지막 문장까지 표시한 뒤 전체 편지 완성
+        setTimeout(() => {
+            finishLetter();
+        }, 900);
     }
+}
+
+function finishLetter() {
+    messages.forEach(message => {
+        message.classList.add('visible');
+    });
+
+    signature.classList.add('visible');
+
+    mail.classList.add('finished');
+
+    // 편지 전체가 보이는 위치로 이동
+    setTimeout(() => {
+        letter.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }, 300);
 }
 </script></body>
 </html>
