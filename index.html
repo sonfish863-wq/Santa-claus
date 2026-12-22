@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter to Santa</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"><style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 20%, #fffaf0, transparent 65%),
+        #e9e5d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #51443a;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.top-label {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #637b60;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(34px, 7vw, 47px);
+    font-weight: 500;
+    color: #783e38;
+    margin: 0;
+}
+
+.subtitle {
+    color: #8e8170;
+    font-size: 16px;
+    margin: 12px 0 35px;
+    letter-spacing: 1px;
+}
+
+/* Envelope */
+
+.mail-scene {
+    position: relative;
+    width: min(350px, 90vw);
+    height: min(65vh, 540px);
+    min-height: 350px;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 215px;
+    bottom: 45px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+    transition: opacity .7s, transform .8s;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: #a7433e;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px #493b302b;
+}
+
+.envelope-body::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-style: solid;
+    border-width: 110px 175px 0 175px;
+    border-color: #bb5149 transparent transparent transparent;
+}
+
+.envelope-body::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 175px 125px 175px;
+    border-color: transparent transparent #913b38 transparent;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 175px solid transparent;
+    border-right: 175px solid transparent;
+    border-top: 125px solid #c15a50;
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 6;
+}
+
+/* Wax seal */
+
+.seal {
+    position: absolute;
+    width: 67px;
+    height: 67px;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, #d77b65, #96332f 70%);
+    border: 3px solid #d9a17a;
+    box-shadow:
+        0 3px 8px #49231c55,
+        inset 0 0 0 3px #a9473c;
+    z-index: 8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e9c89a;
+    font-size: 29px;
+    transition: opacity .4s;
+}
+
+.open-text {
+    position: absolute;
+    bottom: 22px;
+    width: 100%;
+    color: #f5e8d1;
+    font-size: 13px;
+    letter-spacing: 3px;
+    z-index: 9;
+}
+
+/* Letter */
+
+.letter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) translateY(35px);
+    opacity: 0;
+    background:
+        linear-gradient(#fffdf6, #faf4e8);
+    border: 1px solid #e6d9c2;
+    border-radius: 3px;
+    padding: 27px 25px;
+    text-align: left;
+    box-shadow: 0 12px 35px #51402b20;
+    z-index: 1;
+    overflow-y: auto;
+    transition: opacity .8s, transform .8s;
+    scrollbar-width: thin;
+    scrollbar-color: #b7b99b transparent;
+}
+
+.letter-header {
+    text-align: center;
+    color: #6c8060;
+    font-size: 12px;
+    letter-spacing: 4px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #e8dfce;
+    margin-bottom: 22px;
+}
+
+.letter h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    font-weight: 500;
+    color: #87463d;
+    margin: 0 0 17px;
+}
+
+.message {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    line-height: 1.5;
+    color: #55483d;
+    margin: 0 0 14px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s, transform .5s;
+    display: none;
+}
+
+.message.visible {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.message.final {
+    color: #91453d;
+    font-size: 29px;
+    text-align: right;
+    margin-top: 22px;
+}
+
+.next-button {
+    display: block;
+    margin: 25px auto 5px;
+    padding: 11px 25px;
+    border: 1px solid #a9ad8c;
+    border-radius: 30px;
+    background: #657b5d;
+    color: #fffaf0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.next-button:hover {
+    background: #4e664b;
+    transform: translateY(-2px);
+}
+
+.next-button:disabled {
+    display: none;
+}
+
+/* Open animation */
+
+.mail-scene.open .flap {
+    transform: rotateX(180deg);
+}
+
+.mail-scene.open .seal {
+    opacity: 0;
+}
+
+.mail-scene.open .envelope {
+    opacity: 0;
+    transform: translateY(80px);
+    pointer-events: none;
+}
+
+.mail-scene.open .letter {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    z-index: 10;
+    transition-delay: .4s;
+}
+
+@media(max-width: 400px) {
+    .letter {
+        padding: 23px 19px;
+    }
+
+    .message {
+        font-size: 20px;
+    }
+}
+</style></head><body><main class="container"><div class="top-label">DECEMBER 25</div>
+<h1>A Letter to Santa</h1>
+<p class="subtitle">A little wish from the heart.</p>
+
+<div class="mail-scene" id="mail">
+
+    <button class="envelope"
+            onclick="openLetter()"
+            aria-label="Open letter">
+
+        <div class="envelope-body"></div>
+        <div class="flap"></div>
+        <div class="seal">✦</div>
+        <div class="open-text">OPEN MY LETTER</div>
+    </button>
+
+    <section class="letter" id="letter">
+
+        <div class="letter-header">
+            ✦ A CHRISTMAS LETTER ✦
+        </div>
+
+        <h2>Dear Santa,</h2>
+
+        <p class="message">
+            I've spent a lot of time thinking and wondering about what I truly need.
+        </p>
+
+        <p class="message">
+            To be honest, I still haven't quite figured it out, even now as you're reading this letter.
+        </p>
+
+        <p class="message">
+            So, instead of asking for a gift just for myself, I'd like to wish for something even more special.
+        </p>
+
+        <p class="message">
+            Santa, I hope my family stays healthy and never falls ill.
+        </p>
+
+        <p class="message">
+            I hope that from now on, we won't have to face difficult times, and that our days will be filled with happiness.
+        </p>
+
+        <p class="message">
+            I think that would be the greatest gift of all, and the best wish I could ever make.
+        </p>
+
+        <p class="message">
+            Santa, will you make this wish come true?
+        </p>
+
+        <p class="message final">
+            Merry Christmas! 🎄
+        </p>
+
+        <button class="next-button" id="nextButton" onclick="nextSentence()">
+            Read the letter →
+        </button>
+
+    </section>
+</div>
+
+</main><script>
+let currentSentence = 0;
+
+const messages = document.querySelectorAll('.message');
+const nextButton = document.getElementById('nextButton');
+const letter = document.getElementById('letter');
+
+function openLetter() {
+    document.getElementById('mail').classList.add('open');
+}
+
+function nextSentence() {
+
+    if (currentSentence < messages.length) {
+
+        messages[currentSentence].classList.add('visible');
+        currentSentence++;
+
+        if (currentSentence === 1) {
+            nextButton.textContent = 'Continue reading →';
+        }
+
+        if (currentSentence === messages.length) {
+            nextButton.textContent = 'The End';
+            nextButton.disabled = true;
+
+            // 마지막에는 전체 편지를 보여준다.
+            messages.forEach(message => {
+                message.classList.add('visible');
+            });
+        }
+
+        // 새 문장이 보이도록 스크롤
+        setTimeout(() => {
+            letter.scrollTo({
+                top: letter.scrollHeight,
+                behavior: 'smooth'
+            });
+        }, 100);
+    }
+}
+</script></body>
+</html>
